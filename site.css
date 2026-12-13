@@ -593,3 +593,8 @@ html.l-th .sc-q,html.l-th .sc-h1{line-height:1.45;letter-spacing:0}
 @media (hover:hover) and (pointer:fine){.lang-hint-x:hover{color:var(--light);background:rgba(247,247,245,.08)}}
 @media (max-width:640px){.lang-hint{left:max(16px,env(safe-area-inset-left,0px));max-width:none}}
 @media (prefers-reduced-motion:reduce){.lang-hint{animation:none}}
+/* menu panel scrolls on its own while open (2026-12-13): the open menu used to make the sticky header taller
+   than the screen, so on phones the page behind scrolled and the header jumped instead of the menu moving */
+html.menu-open .hdr{background:#111214;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.menu-open .overlay{max-height:calc(100vh - 69px);max-height:calc(100dvh - 69px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+@media (max-width:1000px){html.menu-open{overflow:hidden}}
