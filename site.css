@@ -600,6 +600,8 @@ html.menu-open .overlay{max-height:calc(100vh - 68px);max-height:calc(100dvh - 6
 /* on phones and tablets the open panel floats over the page and fills the screen under the header row,
    so opening or closing it never changes the page's height and the page never jumps */
 @media (max-width:1000px){
-  html.menu-open{overflow:hidden}
+  /* keep the scrollbar's space while the page is paused, so text does not rewrap and move the page (desktop browsers) */
+  html{scrollbar-gutter:stable}
+  html.menu-open{overflow:hidden;background:#111214}
   html.menu-open .overlay{position:absolute;top:100%;left:0;right:0;height:calc(100vh - 68px);height:calc(100dvh - 68px);padding-inline:clamp(20px,5vw,72px);background:#111214}
 }
