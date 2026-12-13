@@ -302,15 +302,20 @@
   // ---------- menu overlay ----------
   var menuBtn = $('#menu-btn');
   var overlay = $('#overlay');
-  function closeMenu() { if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') { menuBtn.setAttribute('aria-expanded', 'false'); overlay.hidden = true; root.classList.remove('menu-open'); renderDynamic(); } }
+  function setMenu(open) {
+    var y = window.pageYOffset;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    overlay.hidden = !open;
+    // while open, the panel scrolls on its own and the page behind it stays still (see .menu-open in site.css)
+    root.classList.toggle('menu-open', open);
+    if (open) overlay.scrollTop = 0;
+    // the header changes height; browsers that keep the reading position (Chrome) would otherwise move the page
+    window.scrollTo(window.pageXOffset, y);
+  }
+  function closeMenu() { if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); renderDynamic(); } }
   if (menuBtn) {
     menuBtn.addEventListener('click', function () {
-      var open = menuBtn.getAttribute('aria-expanded') !== 'true';
-      menuBtn.setAttribute('aria-expanded', String(open));
-      overlay.hidden = !open;
-      // while open, the panel scrolls on its own and the page behind it stays still (see .menu-open in site.css)
-      root.classList.toggle('menu-open', open);
-      if (open) overlay.scrollTop = 0;
+      setMenu(menuBtn.getAttribute('aria-expanded') !== 'true');
       closeLang();
       renderDynamic();
     });
