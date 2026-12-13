@@ -3,7 +3,7 @@
 "h_homeStaffDetail": "Isi peranan yang diperlukan dan bekerjasama dengan pasukan anda.",
 "h_homeTeam": "Pasukan pembangunan khusus",
 "h_homeTeamDetail": "Urus penetapan skop hingga semakan sebelum pelancaran.",
-"h_homeProof": "Kajian kes · 2022",
+"h_homeProof": "Projek diketuai pengasas · 2022",
 "c01_b1": "Menyusun dasar akses dan kebenaran di peringkat organisasi",
 "c01_b2": "Menetapkan peraturan perniagaan berkaitan tugasan pembelajaran, insentif dan kedudukan",
 "c01_b3": "Menyelaraskan dasar perkhidmatan berkaitan zon waktu",
@@ -228,7 +228,7 @@
 "h_procH": "Inilah yang berlaku selepas anda menghubungi kami",
 "h_procLede": "Kami bermula dengan memahami masalah teknikal dan sasaran pelancaran. Selepas tenaga kerja, skop dan kriteria penerimaan dipersetujui, kami membantu pembangunan, ujian dan semakan akhir sebelum pelancaran.",
 "h_recH": "Projek yang diketuai pengasas Decisionary",
-"h_recHome": "Rekod projek Decisionary",
+"h_recHome": "Enam projek yang diketuai pengasas kami",
 "h_recLede": "Dalam peranan dan kontrak sebelumnya, pengasas mengetuai enam projek di bawah sambil menyelaraskan pasukan perniagaan, pembangun dan rakan kongsi. Pilih industri untuk melihat masalahnya dan cara ia diselesaikan.",
 "h_recNote": "Projek ini diketuai pengasas melalui pekerjaan dan kontrak terdahulu. Nama pelanggan dan produk dirahsiakan.",
 "h_records": "Berdasarkan rekod projek",
@@ -412,5 +412,7 @@
 "val3_d": "Hasil kerja, titik semakan, permintaan perubahan, kriteria penerimaan dan tanggungjawab peralihan dipersetujui sebelum pelaksanaan.",
 "val3_t": "Serahan dan penerimaan yang dirancang",
 "val4_d": "Projek hanya bermula selepas skop, ketersediaan pakar, kesesuaian teknikal, terma komersial dan penyata skop kerja bertulis disahkan.",
-"val4_t": "Penyata skop kerja (SOW)"
+"val4_t": "Penyata skop kerja (SOW)",
+"h_ctaShort": "Hubungi",
+"h_replyPromise": "Pengasas membalas sendiri dalam satu hari bekerja."
 }

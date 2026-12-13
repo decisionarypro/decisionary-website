@@ -57,6 +57,8 @@
 .home-page .hdr .pill-acc:hover,
 .home-page .cta .pill-acc:hover { background: #1d45c2; }
 .home-hero-actions .pill { min-height: 48px; padding-inline: 20px; }
+.home-reply { margin-top: 14px; color: #b9bbb9; font-size: 14px; }
+.fit .fit-reply { margin-top: -6px; color: #b9bbb9; font-size: 14px; text-align: center; }
 .home-services-link {
   display: inline-flex;
   align-items: center;

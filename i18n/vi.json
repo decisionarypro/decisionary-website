@@ -3,7 +3,7 @@
 "h_homeStaffDetail": "Bổ sung vai trò còn thiếu và phối hợp với đội hiện tại.",
 "h_homeTeam": "Đội phát triển chuyên trách",
 "h_homeTeamDetail": "Phụ trách từ xác định phạm vi đến nghiệm thu trước khi ra mắt.",
-"h_homeProof": "Dự án tiêu biểu · 2022",
+"h_homeProof": "Dự án do người sáng lập dẫn dắt · 2022",
 "c01_b1": "Xây dựng chính sách truy cập và phân quyền ở cấp tổ chức",
 "c01_b2": "Xác định quy tắc nghiệp vụ về phân công học tập, khuyến khích và xếp hạng",
 "c01_b3": "Điều phối chính sách dịch vụ liên quan đến múi giờ",
@@ -228,7 +228,7 @@
 "h_procH": "Đây là những gì diễn ra sau khi bạn liên hệ",
 "h_procLede": "Chúng tôi làm rõ vướng mắc kỹ thuật và mục tiêu ra mắt, thống nhất nhân sự, phạm vi và tiêu chí nghiệm thu, rồi cùng bạn phát triển, kiểm thử và rà soát trước khi phát hành.",
 "h_recH": "Các dự án do người sáng lập Decisionary dẫn dắt",
-"h_recHome": "Các dự án Decisionary đã thực hiện",
+"h_recHome": "Sáu dự án do người sáng lập dẫn dắt",
 "h_recLede": "Ở các vị trí và hợp đồng trước đây, người sáng lập đã dẫn dắt 6 dự án dưới đây, điều phối giữa bộ phận kinh doanh, đội phát triển và đối tác. Chọn một ngành để xem vấn đề là gì và đã được giải quyết ra sao.",
 "h_recNote": "Các dự án này do người sáng lập dẫn dắt khi làm việc và theo hợp đồng trước đây. Tên khách hàng và sản phẩm được giữ kín.",
 "h_records": "Theo hồ sơ dự án",
@@ -412,5 +412,7 @@
 "val3_d": "Sản phẩm bàn giao, mốc rà soát, yêu cầu thay đổi, tiêu chí nghiệm thu và trách nhiệm chuyển giao được thống nhất trước khi triển khai.",
 "val3_t": "Kế hoạch nghiệm thu và bàn giao",
 "val4_d": "Dự án chỉ bắt đầu sau khi xác nhận phạm vi, nhân sự, mức độ phù hợp kỹ thuật, điều khoản thương mại và bản mô tả công việc.",
-"val4_t": "Bản mô tả công việc (SOW)"
+"val4_t": "Bản mô tả công việc (SOW)",
+"h_ctaShort": "Liên hệ",
+"h_replyPromise": "Người sáng lập trực tiếp phản hồi trong một ngày làm việc."
 }

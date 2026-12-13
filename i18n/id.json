@@ -3,7 +3,7 @@
 "h_homeStaffDetail": "Isi peran yang belum tersedia dan bekerja dengan tim Anda.",
 "h_homeTeam": "Tim pengembangan khusus",
 "h_homeTeamDetail": "Tangani penentuan lingkup hingga pemeriksaan sebelum peluncuran.",
-"h_homeProof": "Studi kasus · 2022",
+"h_homeProof": "Proyek pimpinan pendiri · 2022",
 "c01_b1": "Menyusun kebijakan akses dan hak di tingkat organisasi",
 "c01_b2": "Menetapkan aturan bisnis terkait penugasan pembelajaran, insentif, dan peringkat",
 "c01_b3": "Mengoordinasikan kebijakan layanan terkait zona waktu",
@@ -228,7 +228,7 @@
 "h_procH": "Inilah yang terjadi setelah Anda menghubungi kami",
 "h_procLede": "Kami mulai dengan memahami kendala teknis dan target peluncuran. Setelah menyepakati personel, lingkup, dan kriteria penerimaan, kami mendampingi pengembangan, pengujian, dan pemeriksaan akhir sebelum peluncuran.",
 "h_recH": "Proyek yang dipimpin pendiri Decisionary",
-"h_recHome": "Rekam jejak proyek Decisionary",
+"h_recHome": "Enam proyek yang dipimpin pendiri kami",
 "h_recLede": "Dalam peran dan kontrak sebelumnya, pendiri memimpin enam proyek di bawah ini sambil mengoordinasikan tim bisnis, pengembang, dan mitra. Pilih industri untuk melihat masalahnya dan cara penyelesaiannya.",
 "h_recNote": "Proyek-proyek ini dipimpin pendiri melalui pekerjaan dan kontrak sebelumnya. Nama klien dan produk dirahasiakan.",
 "h_records": "Berdasarkan catatan proyek",
@@ -412,5 +412,7 @@
 "val3_d": "Hasil kerja, titik tinjauan, permintaan perubahan, kriteria penerimaan, dan tanggung jawab transisi disepakati sebelum pelaksanaan.",
 "val3_t": "Serah terima dan penerimaan terencana",
 "val4_d": "Proyek baru berjalan setelah ruang lingkup, ketersediaan spesialis, kesesuaian teknis, ketentuan komersial, dan pernyataan lingkup kerja tertulis dikonfirmasi.",
-"val4_t": "Pernyataan lingkup kerja (SOW)"
+"val4_t": "Pernyataan lingkup kerja (SOW)",
+"h_ctaShort": "Hubungi",
+"h_replyPromise": "Pendiri membalas langsung dalam satu hari kerja."
 }
