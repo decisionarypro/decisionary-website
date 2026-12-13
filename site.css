@@ -596,6 +596,9 @@ html.l-th .sc-q,html.l-th .sc-h1{line-height:1.45;letter-spacing:0}
 /* menu panel scrolls on its own while open (2026-12-13): the open menu used to make the sticky header taller
    than the screen, so on phones the page behind scrolled and the header jumped instead of the menu moving */
 html.menu-open .hdr{background:#111214;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* browsers that keep the reading position (Chrome) must not lock onto the sticky header or its menu,
+   or closing the menu moves the page by the menu's height */
+.hdr{overflow-anchor:none}
 html.menu-open .overlay{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
 /* on phones and tablets the open panel floats over the page and fills the screen under the header row,
    so opening or closing it never changes the page's height and the page never jumps */
