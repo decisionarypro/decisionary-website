@@ -139,7 +139,8 @@
     window.print();
   }
 
-  function show(html, focusSel) {
+  function show(html, focusSel, screen) {
+    root.setAttribute('data-screen', screen);
     stage.innerHTML = '<div class="sc-screen">' + html + '</div>';
     var f = focusSel && stage.querySelector(focusSel);
     if (f) f.focus({ preventScroll: true });
@@ -153,7 +154,7 @@
       '<h1 class="sc-h1" id="sc-title" tabindex="-1">' + L.h1 + '</h1>' +
       '<p class="sc-lede">' + L.lede + '</p>' +
       '<button type="button" class="sc-btn" id="sc-go">' + L.start + '</button>' +
-      '<p class="sc-fine">' + L.fine + '</p>', '#sc-title');
+      '<p class="sc-fine">' + L.fine + '</p>', '#sc-title', 'start');
     bindStart();
   }
   function bindStart() {
@@ -172,7 +173,7 @@
       '<h2 class="sc-q" id="sc-q" tabindex="-1">' + esc(q[0]) + '</h2>' +
       '<div class="sc-opts">' + q[1].map(function (a, v) {
         return '<button type="button" class="sc-opt" data-v="' + v + '" aria-pressed="' + (ans[i] === v) + '"><span>' + esc(a) + '</span><span class="sc-dot">' + CHECK + '</span></button>';
-      }).join('') + '</div>', '#sc-q');
+      }).join('') + '</div>', '#sc-q', 'q');
     document.getElementById('sc-back').onclick = function () { clearTimeout(advancing); if (step > 0) { step--; question(); } else { startScreen(); } };
     stage.querySelectorAll('.sc-opt').forEach(function (b) {
       b.onclick = function () {
@@ -233,7 +234,7 @@
       '<div class="sc-rrow"><input class="sc-rin" id="sc-rname" type="text" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="' + esc(L.repPh) + '" value="' + esc(projName) + '">' +
       '<button type="button" class="sc-rbtn sc-rgo" id="sc-rpdf">' + L.repPdf + '</button></div>' +
       '<p class="sc-rfine">' + L.repFine + '</p></div></div>' +
-      '<p class="sc-note">' + L.note + '</p>', '#sc-rt');
+      '<p class="sc-note">' + L.note + '</p>', '#sc-rt', 'result');
     // the bar fills from 0 to the score once the result is shown
     var fill = document.getElementById('sc-fill');
     requestAnimationFrame(function () { requestAnimationFrame(function () { fill.style.width = r.score + '%'; }); });
