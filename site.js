@@ -367,18 +367,23 @@
 
   // ---------- roles rings ----------
   var ring = 2;
-  function showRing(i) {
-    ring = (i + 3) % 3;
+  function showRing(i, dir) {
+    var next = (i + 3) % 3;
+    dir = dir || (next > ring ? 'next' : 'prev');
+    ring = next;
     $$('[data-ring]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.ring) === ring)); });
     $$('[data-ring-vis]').forEach(function (r) { r.classList.toggle('on', Number(r.dataset.ringVis) === ring); });
-    $$('[data-ring-body]').forEach(function (b) { b.hidden = Number(b.dataset.ringBody) !== ring; });
+    $$('[data-ring-body]').forEach(function (b) {
+      b.hidden = Number(b.dataset.ringBody) !== ring;
+      if (!b.hidden) b.dataset.dir = dir;
+    });
     var l = $('#r3-label'); if (l) l.classList.toggle('on', ring === 2);
     var c = $('#ring-counter'); if (c) c.textContent = '0' + (ring + 1) + ' / 03';
   }
   $$('[data-ring]').forEach(function (b) { b.addEventListener('click', function () { showRing(Number(b.dataset.ring)); }); });
   if ($('#ring-prev')) {
-    $('#ring-prev').addEventListener('click', function () { showRing(ring - 1); });
-    $('#ring-next').addEventListener('click', function () { showRing(ring + 1); });
+    $('#ring-prev').addEventListener('click', function () { showRing(ring - 1, 'prev'); });
+    $('#ring-next').addEventListener('click', function () { showRing(ring + 1, 'next'); });
   }
 
   // ---------- before-we-start carousel ----------
@@ -400,6 +405,28 @@
     $('#val-prev').addEventListener('click', function () { showVal(val - 1, 'prev'); });
     $('#val-next').addEventListener('click', function () { showVal(val + 1, 'next'); });
   }
+
+  // ---------- phones: swipe sideways on a carousel to move one step ----------
+  // A clear sideways flick (48px or more, mostly horizontal, under 0.8s) acts like the prev/next buttons.
+  // Taps on the dots and buttons inside stay taps; vertical scrolling is untouched (passive listeners).
+  function swipe(el, step) {
+    if (!el) return;
+    var x0 = null, y0 = 0, t0 = 0;
+    el.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+    }, { passive: true });
+    el.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5 || Date.now() - t0 > 800) return;
+      step(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    el.addEventListener('touchcancel', function () { x0 = null; }, { passive: true });
+  }
+  swipe($('.rpanel'), function (d) { showRing(ring + d, d > 0 ? 'next' : 'prev'); });
+  swipe($('.vs'), function (d) { showVal(val + d, d > 0 ? 'next' : 'prev'); });
 
   // ---------- contact: business or agency ----------
   $$('[data-who]').forEach(function (b) {
@@ -460,9 +487,71 @@
     }
   });
 
+  // ---------- entrance motion: blocks rise once when they first come into view ----------
+  // Same approach as aimodelcalendar.com: everything is visible in the HTML (no script, reduced motion, print and
+  // crawlers see the page as it is). With script, .rv blocks that start below the screen wait (.rv-wait) and get
+  // .rv-in the first time their top passes 88% of the screen; lists (.rv-st) bring their items in one after another.
+  // This replaces the CSS scroll-timeline version, which only runs in some browsers and fades out again on the way up.
+  // Outcome figures count up from 0 as their block comes in; the real value stays in the text for screen readers.
+  var STAGGER = '.figs, .proj, .svc, .rows, .faq';
+  function countUp(em, wait) {
+    var txt = em.textContent, m = txt.match(/\d+/);
+    if (!m || Number(m[0]) < 10) return;
+    var to = Number(m[0]), fig = document.createElement('span'), real = document.createElement('span');
+    fig.className = 'cnt-fig'; fig.setAttribute('aria-hidden', 'true'); fig.textContent = txt.replace(/\d+/, '0');
+    real.className = 'cnt-real'; real.textContent = txt;
+    em.classList.add('cnt'); em.replaceChildren(fig, real);
+    var end = function () { em.classList.remove('cnt'); em.textContent = txt; };
+    em._cntEnd = end;
+    setTimeout(function () {
+      var t0 = performance.now(), dur = 900;
+      (function tick(t) {
+        if (!em.classList.contains('cnt')) return;
+        var k = Math.min(1, Math.max(0, (t - t0) / dur));
+        if (k < 1) { fig.textContent = txt.replace(/\d+/, String(Math.round(to * (1 - Math.pow(1 - k, 3))))); requestAnimationFrame(tick); }
+        else end();
+      })(t0);
+    }, wait);
+  }
+  function startReveal() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    var els = $$('.rv').filter(function (el) { return el.getBoundingClientRect().top > window.innerHeight * 0.88; });
+    if (!els.length) return;
+    root.classList.add('rv-js');
+    var show = function (el) {
+      el.classList.remove('rv-wait');
+      el.classList.add('rv-in');
+      if (el.matches('.figs')) $$('.fig-n em', el).forEach(function (em, i) { countUp(em, i * 70); });
+      // drop the classes once played, so hover and open/close animations work as before
+      setTimeout(function () { el.classList.remove('rv-in', 'rv-st'); }, 1500);
+    };
+    var io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        setTimeout(show.bind(null, en.target), Math.min(n++ * 90, 240));
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    els.forEach(function (el) {
+      if (el.matches(STAGGER)) {
+        el.classList.add('rv-st');
+        var i = 0;
+        Array.prototype.forEach.call(el.children, function (c) { if (!c.hidden) c.style.setProperty('--rv-i', Math.min(i++, 8)); });
+      }
+      el.classList.add('rv-wait');
+      io.observe(el);
+    });
+    window.addEventListener('beforeprint', function () {
+      $$('.rv-wait').forEach(function (el) { io.unobserve(el); el.classList.remove('rv-wait', 'rv-st'); });
+      $$('.cnt').forEach(function (em) { if (em._cntEnd) em._cntEnd(); });
+    });
+  }
+
   // the page is already rendered in its language; wire up dynamic text and effects
   cur = PAGE_LANG;
   dict = {};
   apply();
   startFx();
+  startReveal();
 })();
