@@ -301,16 +301,19 @@
 
   // ---------- menu overlay ----------
   var menuBtn = $('#menu-btn');
+  var hdr = $('.hdr');
   var overlay = $('#overlay');
   function setMenu(open) {
-    var y = window.pageYOffset;
+    var y = window.pageYOffset, h0 = hdr ? hdr.offsetHeight : 0;
     menuBtn.setAttribute('aria-expanded', String(open));
     overlay.hidden = !open;
     // while open, the panel scrolls on its own and the page behind it stays still (see .menu-open in site.css)
     root.classList.toggle('menu-open', open);
     if (open) overlay.scrollTop = 0;
-    // the header changes height; browsers that keep the reading position (Chrome) would otherwise move the page
-    window.scrollTo(window.pageXOffset, y);
+    // the header changes height; browsers that keep the reading position (Chrome) would otherwise move the page.
+    // On wide screens the open menu sits inside the sticky header and pushes the page down by its height, so move by
+    // the same amount to keep the same part of the page behind it (phones: the panel floats, the height stays the same)
+    window.scrollTo(window.pageXOffset, Math.max(0, y + (hdr ? hdr.offsetHeight - h0 : 0)));
   }
   function closeMenu() { if (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true') { setMenu(false); renderDynamic(); } }
   if (menuBtn) {
@@ -352,7 +355,6 @@
   // ---------- in-page links ----------
   // Keep exactly the sticky header's height clear when jumping to a section (CSS scroll-padding-top reads --hdr-h).
   // Measured with the menu closed, so the open desktop menu (which makes the header taller) never counts.
-  var hdr = $('.hdr');
   function syncHdr() { if (hdr && !root.classList.contains('menu-open')) root.style.setProperty('--hdr-h', hdr.offsetHeight + 'px'); }
   syncHdr();
   window.addEventListener('resize', syncHdr, { passive: true });
