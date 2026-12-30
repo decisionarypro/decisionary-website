@@ -137,6 +137,10 @@ html.rv-js .rv.rv-st.rv-in>*{animation:rv-up .6s var(--rv-ease) both;animation-d
 .overlay a:hover{color:var(--acc)}
 .overlay a .n{font-family:var(--mono);font-size:12px;color:var(--g-d)}
 .ov-col{display:grid;align-content:start}
+/* section links: the number and the label share a baseline and sit in the middle of the row, so the text is as far
+   from the line above as from the line below (flex + baseline + min-height left it at the top with the space below) */
+.ov-col a{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;align-content:center;column-gap:14px;padding-block:8px}
+.ov-col a:first-child{border-top:1px solid var(--line-d)}
 .ov-meta{font-size:14px;color:var(--g-d);display:grid;gap:8px;align-content:start}
 .ov-meta a{font-size:15px;border:0;min-height:36px;color:var(--light)}
 .ov-meta a:hover{padding-left:0}
@@ -376,6 +380,9 @@ html.rv-js .rv.rv-st.rv-in>*{animation:rv-up .6s var(--rv-ease) both;animation-d
   .fig:nth-child(n+3){border-top:1px solid var(--line-l)}
   .proj,.svc{grid-template-columns:repeat(2,minmax(0,1fr))}
   .overlay{grid-template-columns:minmax(0,1fr)}
+  /* one column: /01-/04 and /05-/07 read as one list, with no extra gap or double line between them */
+  .overlay > .ov-col + .ov-col{margin-top:-32px}
+  .ov-col + .ov-col a:first-child{border-top:0}
   .row summary,.row-x{grid-template-columns:48px minmax(0,1fr) 44px}
   .row-d{grid-column:2;grid-row:2}
   .row summary .plus{grid-column:3;grid-row:1}
