@@ -350,6 +350,12 @@
   });
 
   // ---------- in-page links ----------
+  // Keep exactly the sticky header's height clear when jumping to a section (CSS scroll-padding-top reads --hdr-h).
+  // Measured with the menu closed, so the open desktop menu (which makes the header taller) never counts.
+  var hdr = $('.hdr');
+  function syncHdr() { if (hdr && !root.classList.contains('menu-open')) root.style.setProperty('--hdr-h', hdr.offsetHeight + 'px'); }
+  syncHdr();
+  window.addEventListener('resize', syncHdr, { passive: true });
   // Smooth scrolling only for pointer clicks. Keyboard activation (event.detail 0),
   // the skip link and reduced-motion users jump instantly.
   function scrollMode(e) { return reduceMotion || (e && e.detail === 0) ? 'auto' : 'smooth'; }
@@ -361,6 +367,7 @@
     var target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
     if (!target) return;
     e.preventDefault();
+    syncHdr();
     target.scrollIntoView({ behavior: scrollMode(e) });
     history.pushState(null, '', url.hash);
   });
