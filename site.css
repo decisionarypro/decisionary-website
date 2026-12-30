@@ -30,7 +30,7 @@ html.l-zh-Hant{--font:Inter,'PingFang TC','Microsoft JhengHei','Noto Sans TC',sa
 html.l-th{--font:Inter,Thonburi,'Leelawadee UI','Noto Sans Thai',Tahoma,sans-serif}
 *{box-sizing:border-box}
 [hidden]{display:none !important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:84px;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--hdr-h,69px);-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--light);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .l-ko body{word-break:keep-all}
 .l-ja body,.l-zh-Hans body,.l-zh-Hant body{line-break:strict}
@@ -46,7 +46,10 @@ a{color:inherit}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
 ::selection{background:var(--acc);color:#fff}
-main[id],section[id],article[id]{scroll-margin-top:84px}
+/* in-page links: sections line up right under the sticky header (its height is kept clear by scroll-padding-top above,
+   set from the real header by site.js); articles such as case studies keep a small gap above their title */
+main[id],section[id]{scroll-margin-top:0}
+article[id]{scroll-margin-top:16px}
 .skip-link{position:absolute;z-index:100;left:16px;top:10px;padding:10px 16px;border-radius:8px;background:#fff;color:var(--ink);transform:translateY(-160%)}
 .skip-link:focus{transform:none}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -480,7 +483,7 @@ a,button,summary,label{touch-action:manipulation}
 .sc-page{background:var(--light);padding-block:clamp(40px,7vw,88px) clamp(56px,8vw,104px)}
 .sc{--sc-surface:#FFFFFF;--sc-ink:#1B1C1F;--sc-muted:#64645F;--sc-line:#E4E4DF;--sc-acc:#2F5CF5;--sc-acc-ink:#2453E0;--sc-acc-soft:#EEF2FF;
   --low:#167049;--mid:#87560A;--high:#B0361F;--low-soft:#EAF5EF;--mid-soft:#FBF1E3;--high-soft:#FCEDEA;--low-vivid:#1A9457;--mid-vivid:#C96A00;--high-vivid:#DC2E1F;
-  max-width:560px;margin:0 auto;color:var(--sc-ink);scroll-margin-top:96px}
+  max-width:560px;margin:0 auto;color:var(--sc-ink);scroll-margin-top:28px}
 /* questions keep one height so the FAQ below does not jump; the start and result screens take only the room they need */
 .sc[data-screen="q"]{min-height:420px}
 html.l-ko .sc{word-break:keep-all}
